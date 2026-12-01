@@ -81,29 +81,31 @@ class ViewController: UIViewController
 						"role": "user",
 						"parts": [
 							["text": """
-							あなたにクイズを出します。以下の「入力」の日本語文章の内容から推測される単語を答えなさい。
-							以下の制約に従ってください。
-
-							## 制約
-							・答えは「名詞」もしくは「固有名詞」に限定すること。
-							・最も推測値が高い1語のみを返すこと。
-							・JSON形式のみ出力してください。他の出力（説明、挨拶など）は一切不要です。
-
-							## 出力例
-							{
-							  "keyword": "名詞"
-							}
-
-							## 入力
-							赤くて丸い果物
-							"""],
+                                登録画像のうち、入力画像に似ているもののdisplay_nameを、
+                                似ている順上位1つだけをJSON配列だけで返してください。
+                                検索は1回だけ。返ってきた画像だけで直ちにJSONを返す。追加の検索はしない。
+                                重複は除く。説明は不要。無ければ[]。コード欄で囲まない。
+                                """],
 							["inlineData": [
 								"mimeType": "image/jpeg",
 								"data": resized
 							]]
 						]
 					]
-				]
+				],
+                "tools": [
+                    [
+                        "fileSearch":[
+                            "fileSearchStoreNames": ["fileSearchStores/electownlite-jsbxlweodrx9"],
+                            "topK": 8
+                        ]
+                    ]
+                ],
+                "generationConfig": [
+                    "thinkingConfig": [
+                        "thinkingLevel": "LOW"
+                    ]
+                ]
 			]
 			
 			GeminiUtil.shared.requestGemini(params: parameters)
