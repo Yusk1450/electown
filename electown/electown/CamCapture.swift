@@ -197,10 +197,13 @@ class CamCapture: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
 			return
 		}
 		
+		// フレームを採用した時点で解除する（次のフレームが入り込むのを防ぐ）
+		self.isCapturing = false
+		
 		DispatchQueue.main.async
 		{
 			self.captureCompProc?(img)
-			self.isCapturing = false
+			self.captureCompProc = nil
 		}
 	}
 	

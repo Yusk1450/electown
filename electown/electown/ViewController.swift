@@ -47,8 +47,8 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
 				
 				let accele = self.procAccele(acceleData: data)
 
-				print(accele)
-				if (accele > 5.0)
+//				print(accele)
+				if (accele > 8.0)
 				{
 					self.willShot = true
 					self.shotTimer?.invalidate()
@@ -87,14 +87,15 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
 				return
 			}
 			
+			print("送信")
+			
 			let parameters: [String: Any] = [
 				"contents": [
 					[
 						"role": "user",
 						"parts": [
 							["text": """
-                                登録画像のうち、入力画像に似ているもののdisplay_nameを、
-                                似ている順上位1つだけをJSON配列だけで返してください。
+                                登録画像のうち、入力画像に似ているもののdisplay_nameを、似ている順上位1つだけをJSON配列だけで返してください。
                                 検索は1回だけ。返ってきた画像だけで直ちにJSONを返す。追加の検索はしない。
                                 重複は除く。説明は不要。無ければ[]。コード欄で囲まない。
                                 """],
@@ -128,11 +129,12 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
     func didReceiveGeneratedJson(_ json: JSON)
     {
         let candidate = json["candidates"][0]
-            let content = candidate["content"]
-            let part = content["parts"][0]
-            let text = part["text"].stringValue
+		let content = candidate["content"]
+		let part = content["parts"][0]
+		let text = part["text"].stringValue
 
-        print(text)
+//        print(json)
+		print(text)
         
         if (willShot == true)
         {
@@ -141,6 +143,7 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
         
         let result = JSON(parseJSON: text)
         self.sound = result[0].stringValue
+		print(self.sound)
         if (self.sound.isEmpty)
         {
             self.sound = "buzzer"
@@ -154,7 +157,7 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
         self.audioPlayer?.stop()
         self.audioPlayer = try? AVAudioPlayer(contentsOf: URL(fileURLWithPath: path))
         self.audioPlayer.delegate = self
-        self.audioPlayer?.numberOfLoops = -1
+//        self.audioPlayer?.numberOfLoops = -1
         self.audioPlayer.prepareToPlay()
         self.audioPlayer.play()
     }
