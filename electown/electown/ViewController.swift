@@ -141,6 +141,10 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
         
         let result = JSON(parseJSON: text)
         self.sound = result[0].stringValue
+        if (self.sound.isEmpty)
+        {
+            self.sound = "buzzer"
+        }
         
         guard let path = Bundle.main.path(forResource: self.sound, ofType: "mp3")
             else{
