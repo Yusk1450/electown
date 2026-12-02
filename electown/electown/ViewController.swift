@@ -7,8 +7,10 @@
 
 import UIKit
 import CoreMotion
+import SwiftyJSON
+import AVFoundation
 
-class ViewController: UIViewController
+class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegate
 {
 	let camera = CamCapture(isFront: false)
 	var previewLayer:CALayer?
@@ -19,6 +21,11 @@ class ViewController: UIViewController
 	
 	var shotTimer:Timer?
 	var willShot = false
+    
+    var isMoving = false
+    
+    var sound = "";
+    var audioPlayer: AVAudioPlayer!
 	
 	override func viewDidLoad()
 	{
@@ -62,12 +69,17 @@ class ViewController: UIViewController
 		
 		self.setupCamera(cameraSize: self.view.frame.size)
 		self.camera.zoomFactor = 2.3
+        
+        GeminiUtil.shared.delegate = self
+        
 	}
 	
 	@objc func shot()
 	{
 		self.shotTimer = nil
 		self.willShot = false
+        self.audioPlayer?.stop()
+        self.shotTimer?.invalidate()
 		
 		self.camera.capture(captureCompProc: { (img) in
 			
@@ -96,7 +108,7 @@ class ViewController: UIViewController
                 "tools": [
                     [
                         "fileSearch":[
-                            "fileSearchStoreNames": ["fileSearchStores/electownlite-jsbxlweodrx9"],
+                            "fileSearchStoreNames": ["fileSearchStores/electownlite-rlpi88pzzkd5"],
                             "topK": 8
                         ]
                     ]
@@ -112,6 +124,36 @@ class ViewController: UIViewController
 			
 		})
 	}
+    
+    func didReceiveGeneratedJson(_ json: JSON)
+    {
+        let candidate = json["candidates"][0]
+            let content = candidate["content"]
+            let part = content["parts"][0]
+            let text = part["text"].stringValue
+
+        print(text)
+        
+        if (willShot == true)
+        {
+            return
+        }
+        
+        let result = JSON(parseJSON: text)
+        self.sound = result[0].stringValue
+        
+        guard let path = Bundle.main.path(forResource: self.sound, ofType: "mp3")
+            else{
+                return
+            }
+        
+        self.audioPlayer?.stop()
+        self.audioPlayer = try? AVAudioPlayer(contentsOf: URL(fileURLWithPath: path))
+        self.audioPlayer.delegate = self
+        self.audioPlayer?.numberOfLoops = -1
+        self.audioPlayer.prepareToPlay()
+        self.audioPlayer.play()
+    }
 	
 	private func setupCamera(cameraSize:CGSize)
 	{
