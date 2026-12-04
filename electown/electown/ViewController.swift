@@ -24,11 +24,14 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
     
     var sound = "";
     var audioPlayer: AVAudioPlayer!
+    
+    var soundIndex = -1;
 	
     @IBOutlet weak var bg: UIImageView!
     
     @IBOutlet weak var sleep_btn: UIButton!
     var isSleeping = false
+    
     
     override func viewDidLoad()
 	{
@@ -84,6 +87,7 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
     @IBAction func isSleep(_ sender: Any) {
         if (self.isSleeping == false)
         {
+            self.audioPlayer.setVolume(0.0, fadeDuration: 1.0)
             self.audioPlayer?.stop()
             self.isSleeping = true
             self.sleep_btn.setImage(UIImage(named: "sleep"), for: .normal)
@@ -106,6 +110,7 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
         self.bg.image = UIImage(named: "bg_green")
 		self.shotTimer = nil
 		self.willShot = false
+        self.audioPlayer.setVolume(0.0, fadeDuration: 1.0)
         self.audioPlayer?.stop()
         self.shotTimer?.invalidate()
 		
@@ -174,21 +179,40 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
             self.sound = "buzzer"
         }
         
-        guard let path = Bundle.main.path(forResource: self.sound, ofType: "mp3")
+        self.changeSond()
+        
+        guard let path = Bundle.main.path(forResource: self.sound + String(self.soundIndex), ofType: "mp3")
             else{
                 return
             }
         
-        self.audioPlayer?.stop()
+        
+        if let player = self.audioPlayer
+        {
+            player.setVolume(0.0, fadeDuration: 1.0)
+
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0)
+            {
+                player.stop()
+            }
+        }
+        
         self.audioPlayer = try? AVAudioPlayer(contentsOf: URL(fileURLWithPath: path))
         self.audioPlayer.delegate = self
         self.audioPlayer.prepareToPlay()
+        
+        self.audioPlayer.volume = 0.0
+        if (self.sound == "buzzer")
+        {
+            return
+        }
         self.audioPlayer.play()
+        self.audioPlayer.setVolume(1.0, fadeDuration: 1.0)
     }
 	
 	func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool)
 	{
-		
+        self.changeSond()
 	}
 	
 	private func setupCamera(cameraSize:CGSize)
@@ -214,6 +238,46 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
 		self.lastMagnitude = mag * filteringFactor + (self.lastMagnitude * (1.0 - filteringFactor))
 		return abs(mag - self.lastMagnitude) * 1000.0
 	}
+    
+    func changeSond()
+    {
+        if (self.sound == "city")
+        {
+            soundIndex = Int.random(in: 0...5)
+        }
+        else if (self.sound == "dam")
+        {
+            soundIndex = Int.random(in: 0...3)
+        }
+        else if (self.sound == "forest")
+        {
+            soundIndex = Int.random(in: 0...4)
+        }
+        else if (self.sound == "industrialLeft")
+        {
+            soundIndex = Int.random(in: 0...4)
+        }
+        else if (self.sound == "industrialRight")
+        {
+            soundIndex = Int.random(in: 0...4)
+        }
+        else if (self.sound == "port")
+        {
+            soundIndex = Int.random(in: 0...6)
+        }
+        else if (self.sound == "river")
+        {
+            soundIndex = Int.random(in: 0...3)
+        }
+        else if (self.sound == "townLeft")
+        {
+            soundIndex = Int.random(in: 0...5)
+        }
+        else if (self.sound == "townRight")
+        {
+            soundIndex = Int.random(in: 0...5)
+        }
+    }
 
 }
 
