@@ -1,0 +1,41 @@
+#footer
+{
+    display: flex;
+    position: relative;
+    z-index: 1;
+    .footer_img
+    {
+        width: 100%;
+        height: auto;
+        img
+        {
+            width: 100%;
+            height: auto;
+        }
+
+        @media screen and (max-width: 767px) {
+            overflow: hidden;
+            width: auto;
+            height: 139px;
+
+            img
+            {
+                width: auto;
+                height: 100%;
+            }
+        }
+    }
+    .footer_text
+    {
+        position: absolute;
+        bottom: vw(40, 1440);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+        color: #fff;
+
+        @media screen and (max-width: 767px) {
+            bottom: 40px;
+        }
+    }
+}

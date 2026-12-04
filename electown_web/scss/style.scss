@@ -1,0 +1,299 @@
+/*
+Theme Name: template_web
+Theme URI: #
+Author: nose
+Author URI: #
+Description: electownのwebサイト
+Version: 1.0
+*/
+
+@function vw($px, $baseWidth)
+{
+	@return calc($px / $baseWidth) * 100vw;
+}
+
+@import "top";
+@import "footer";
+
+.row
+{
+	margin: 0;
+}
+
+.col-md-6
+{
+	padding-left  : 0 !important;
+	padding-right : 0 !important;
+}
+
+.fs_120
+{
+	font-size : 7.5rem;
+
+	@media screen and (max-width: 767px) {
+		font-size : 3rem;
+	}
+}
+
+.fs_80
+{
+	font-size : 5rem;
+
+	@media screen and (max-width: 767px) {
+		font-size : 3.75rem;
+	}
+}
+
+.fs_60
+{
+	font-size : 3.75rem;
+
+	@media screen and (max-width: 767px) {
+		font-size : 2rem;
+	}
+}
+
+.fs_48
+{
+	font-size : 2.8rem;
+
+	@media screen and (max-width: 767px) {
+		font-size : 1.6rem;
+	}
+}
+
+.fs_40
+{
+	font-size : 2.5rem;
+
+	@media screen and (max-width: 767px) {
+		font-size : 1.6rem;
+	}
+}
+
+.fs_32
+{
+	font-size : 2.0rem;
+
+	@media screen and (max-width: 767px) {
+		font-size : 2.0rem;
+	}
+}
+
+.fs_30
+{
+	font-size : 1.875rem;
+
+	@media screen and (max-width: 767px) {
+		font-size : 1.3rem;
+	}
+}
+
+
+.fs_24
+{
+	font-size : 1.5rem;
+
+	@media screen and (max-width: 767px) {
+		font-size : 1.5rem;
+	}
+}
+
+.fs_20
+{
+	font-size : 1.25rem !important;
+
+	@media screen and (max-width: 767px) {
+		font-size : 0.8rem;
+	}
+}
+
+.fs_16
+{
+	font-size : 1rem;
+
+	@media screen and (max-width: 767px) {
+		font-size : 1.0rem;
+	}
+}
+
+.fs_12
+{
+	font-size : 0.75rem;
+	@media screen and (max-width: 767px) {
+		font-size : 0.75rem;
+	}
+}
+
+.fs_8
+{
+	font-size : 0.5rem;
+	@media screen and (max-width: 767px) {
+		font-size : 0.5rem;
+	}
+}
+
+.fw_black
+{
+	font-weight : 900;
+}
+
+html, body
+{
+	margin           : 0;
+	padding          : 0;
+	border           : 0px;
+	height           : 100%;
+	color            : #000;
+	background-color : #fff;
+	font-size        : 16px;
+}
+
+body
+{
+	margin      : 0;
+	padding     : 0;
+	display     : inline;
+	max-width   : 1920px;
+	line-height : 100%;
+	color       : rgb(0, 0, 0);
+	font-family :'makinas-4-flat', sans-serif;
+	line-height : 1.2;
+
+	@media screen and (max-width: 767px) {
+		font-size : 16px;
+	}
+}
+
+.container-fluid
+{
+	background-color : rgba(255, 255, 255, 0.0);
+}
+
+.text
+{
+	@extend .fs_16;
+
+	line-height: 2rem;
+	padding-top: vw(48, 1440);
+	padding-bottom: vw(24, 1440);
+}
+
+.innerarea
+{
+	width : 100%;
+	max-width: 880px;
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: vw(280, 1440);
+	padding-right: vw(280, 1440);
+
+	@media screen and (max-width: 767px) {
+		max-width: 313px;
+		padding-left: vw(40, 360);
+		padding-right: vw(40, 360);
+	}
+}
+
+.pagetitle
+{
+	@extend .fs_32;
+	font-weight : bold;
+}
+
+.pc_only
+{
+	display: block;
+	@media screen and (max-width: 767px) {
+		display: none;
+	}
+}
+.mobile_only
+{
+	display: none;
+	@media screen and (max-width: 767px) {
+		display: block;
+	}
+}
+
+a
+{
+	color           : #000;
+	text-decoration : underline;
+
+	&:hover
+	{
+		color : #000;
+		text-decoration : underline;
+	}
+}
+
+.autolink
+{
+	a
+	{
+		text-decoration : underline !important;
+		word-break      : break-all;
+
+		&:hover
+		{
+			text-decoration : none !important;
+		}
+	}
+}
+
+.container-fluid
+{
+	padding-right : 0px;
+	padding-left  : 0px;
+}
+
+select
+{
+	border       : 2px solid #000 !important;
+	margin-right : 10px;
+}
+
+.selectarea
+{
+	display      : flex;
+	align-items  : center;
+	margin-right : 10px;
+}
+
+.selectarea
+{
+	p
+	{
+		display      : flex;
+		align-items  : center;
+
+		span
+		{
+			margin-right : 10px;
+
+			input
+			{
+				padding-right : 0;
+			}
+		}
+
+	}
+}
+
+
+.youtube
+{
+    position    : relative;
+    width       : 100%;
+    padding-top : 56.25%;
+
+	iframe
+	{
+		position : absolute;
+		top      : 0;
+		right    : 0;
+		width    : 100% !important;
+		height   : 100% !important;	
+	}
+}

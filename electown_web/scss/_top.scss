@@ -1,0 +1,228 @@
+#top
+{
+    background-image: url(imgs/white_bg.png);
+    background-position: center;
+    background-repeat: repeat;
+
+    .firstview
+    {
+        position: relative;
+        color: #fff;
+        .firstview_img
+        {
+            width: 100%;
+            height: auto;
+            img
+            {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        .subtitle
+        {
+            position: absolute;
+            top: 32px;
+            left: 32px;
+
+            display: flex;
+            gap: 18px;
+            .subtitle_img
+            {
+                width: 4px;
+                height: auto;
+                img
+                {
+                    width: 100%;
+                    height: auto;
+                }
+            }
+        }
+
+        .main_title
+        {
+            position: absolute;
+            right: 80px;
+            bottom: 294px;
+            width: 433px;
+            height: auto;
+            img
+            {
+                width: 100%;
+                height: auto;
+            }
+
+            @media screen and (max-width: 767px) {
+                right: 40px;
+                bottom: 64px;
+                width: 206px;
+            }
+        }
+    }
+
+    .concept
+    {
+        padding: 80px 0;
+        .title
+        {
+            margin-bottom: 40px;
+            .title_img
+            {
+                margin: 0 auto;
+                width: 380px;
+                height: auto;
+                img
+                {
+                    width: 100%;
+                    height: auto;
+                }
+
+                @media screen and (max-width: 767px) {
+                    width: 280px;
+                }
+            }
+        }
+
+        ul
+        {
+            padding: 0;
+            margin: 0;
+        }
+        .concept_img
+        {
+            width: vw(288, 1440);
+            height: auto;
+            img
+            {
+                width: 100%;
+                height: auto;
+            }
+
+            @media screen and (max-width: 767px) {
+                width: vw(281, 393);
+                height: auto;
+            }
+        }
+
+        .slider-wrapper {
+            margin-top: 40px;
+            margin-bottom: 80px;
+            display: flex;
+            overflow: hidden;
+        }
+        .slider {
+            animation: scroll-left 20s infinite linear .5s both;
+            display: flex;
+            @media screen and (max-width: 767px) {
+                animation: scroll-left 27s infinite linear .5s both;
+            }
+        }
+    
+        .slide {
+            width: calc(100vw / 5);
+            @media screen and (max-width: 767px) {
+                width: calc(100vw / 1.4);
+            }
+        }
+        .slide img {
+            display: block;
+            width: 100%;
+        }
+        @keyframes scroll-left {
+            from {
+            transform: translateX(0);
+            }
+            to {
+            transform: translateX(-100%);
+            }
+        }
+    }
+
+    
+
+    .archive
+    {
+        background-color: #000;
+        img
+        {
+            width: 100%;
+            height: auto;
+        }
+
+    }
+
+    .about
+    {
+        padding-top: 80px;
+        .title
+        {
+            margin-bottom: 40px;
+            .title_img
+            {
+                margin: 0 auto;
+                width: 420px;
+                height: auto;
+                img
+                {
+                    width: 100%;
+                    height: auto;
+                }
+
+                @media screen and (max-width: 767px) {
+                    width: 280px;
+                }
+            }
+        }
+
+        .about_item
+        {
+            display: flex;
+            margin-bottom: 40px;
+
+            @media screen and (max-width: 767px) {
+                flex-direction: column;
+            }
+
+            .about_item_img
+            {
+                width: 240px;
+                height: auto;
+                img
+                {
+                    width: 100%;
+                    height: auto;
+                }
+
+                @media screen and (max-width: 767px) {
+                    width: 160px;
+                    margin: 0 auto;
+                }
+            }
+
+            .border_line
+            {
+                margin:20px;
+                width: 1px;
+                align-self: stretch;
+                background-color: #000;
+
+                @media screen and (max-width: 767px) {
+                    margin: 20px 56px;
+                    width: auto;
+                    height: 1px;
+                }
+            }
+
+            .about_item_text
+            {
+                margin-top: 16px;
+            }
+
+            &:last-child
+            {
+                margin-bottom: 0;
+            }
+
+        }
+    }
+}
