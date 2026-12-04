@@ -182,10 +182,14 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
         self.audioPlayer?.stop()
         self.audioPlayer = try? AVAudioPlayer(contentsOf: URL(fileURLWithPath: path))
         self.audioPlayer.delegate = self
-        self.audioPlayer?.numberOfLoops = -1
         self.audioPlayer.prepareToPlay()
         self.audioPlayer.play()
     }
+	
+	func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool)
+	{
+		
+	}
 	
 	private func setupCamera(cameraSize:CGSize)
 	{
