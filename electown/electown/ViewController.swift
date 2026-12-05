@@ -27,9 +27,9 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
     
     var soundIndex = -1;
 	
-    @IBOutlet weak var bg: UIImageView!
+    @IBOutlet weak var bgImageView: UIImageView!
     
-    @IBOutlet weak var sleep_btn: UIButton!
+    @IBOutlet weak var sleepBtn: UIButton!
     var isSleeping = false
     
     
@@ -45,21 +45,20 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
 			self.motionManager.startAccelerometerUpdates(to: .main,
 														 withHandler: { [weak self] (data, err) in
 				guard let self = self else { return }
-				
 				guard let data = data?.acceleration else
 				{
 					return
 				}
 				
-				let accele = self.procAccele(acceleData: data)
+				let accele = self.applyLPF(acceleData: data)
+//				print(accele)
 
-				print(accele)
 				if (accele > 10.0)
 				{
 					self.willShot = true
 					self.shotTimer?.invalidate()
 					self.shotTimer = nil
-                    self.bg.image = UIImage(named: "bg_black")
+                    self.bgImageView.image = UIImage(named: "bg_black")
 				}
 				else {
 					if (self.shotTimer == nil && self.willShot)
@@ -78,40 +77,49 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
 		self.camera.zoomFactor = 2.3
         
         GeminiUtil.shared.delegate = self
-        self.view.bringSubviewToFront(self.bg)
-        self.view.bringSubviewToFront(self.sleep_btn)
-
+        self.view.bringSubviewToFront(self.bgImageView)
+        self.view.bringSubviewToFront(self.sleepBtn)
         
 	}
 	
-    @IBAction func isSleep(_ sender: Any) {
-        if (self.isSleeping == false)
+    @IBAction func sleepBtnAction(_ sender: Any)
+	{
+        if (self.isSleeping)
         {
-            self.audioPlayer.setVolume(0.0, fadeDuration: 1.0)
-            self.audioPlayer?.stop()
-            self.isSleeping = true
-            self.sleep_btn.setImage(UIImage(named: "sleep"), for: .normal)
+            self.sleepBtn.setImage(UIImage(named: "no_sleep"), for: .normal)
         }
-        else if(self.isSleeping == true)
-        {
-            
-            self.isSleeping = false
-            self.sleep_btn.setImage(UIImage(named: "no_sleep"), for: .normal)
-        }
+		else
+		{
+			self.audioPlayer?.setVolume(0.0, fadeDuration: 1.0)
+			DispatchQueue.main.asyncAfter(deadline: .now() + 1.0)
+			{
+				self.audioPlayer?.stop()
+			}
+			self.sleepBtn.setImage(UIImage(named: "sleep"), for: .normal)
+		}
+		
+		self.isSleeping = !self.isSleeping
     }
     
     @objc func shot()
 	{
-        if(isSleeping == true)
+        if (isSleeping)
         {
             return
         }
         
-        self.bg.image = UIImage(named: "bg_green")
+        self.bgImageView.image = UIImage(named: "bg_green")
 		self.shotTimer = nil
 		self.willShot = false
-        self.audioPlayer.setVolume(0.0, fadeDuration: 1.0)
-        self.audioPlayer?.stop()
+		if let player = self.audioPlayer
+		{
+			player.setVolume(0.0, fadeDuration: 1.0)
+
+			DispatchQueue.main.asyncAfter(deadline: .now() + 1.0)
+			{
+				player.stop()
+			}
+		}
         self.shotTimer?.invalidate()
 		
 		self.camera.capture(captureCompProc: { (img) in
@@ -181,33 +189,6 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
         
         self.changeSond()
         
-        guard let path = Bundle.main.path(forResource: self.sound + String(self.soundIndex), ofType: "mp3")
-            else{
-                return
-            }
-        
-        
-        if let player = self.audioPlayer
-        {
-            player.setVolume(0.0, fadeDuration: 1.0)
-
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0)
-            {
-                player.stop()
-            }
-        }
-        
-        self.audioPlayer = try? AVAudioPlayer(contentsOf: URL(fileURLWithPath: path))
-        self.audioPlayer.delegate = self
-        self.audioPlayer.prepareToPlay()
-        
-        self.audioPlayer.volume = 0.0
-        if (self.sound == "buzzer")
-        {
-            return
-        }
-        self.audioPlayer.play()
-        self.audioPlayer.setVolume(1.0, fadeDuration: 1.0)
     }
 	
 	func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool)
@@ -229,7 +210,7 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
 		}
 	}
 
-	func procAccele(acceleData:CMAcceleration) -> Double
+	func applyLPF(acceleData:CMAcceleration) -> Double
 	{
 		let mag = sqrt(acceleData.x * acceleData.x
 							 + acceleData.y * acceleData.y
@@ -277,6 +258,35 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
         {
             soundIndex = Int.random(in: 0...5)
         }
+		
+		guard let path = Bundle.main.path(forResource: self.sound + String(self.soundIndex), ofType: "mp3")
+			else{
+				return
+			}
+		
+		
+		if let player = self.audioPlayer
+		{
+			player.setVolume(0.0, fadeDuration: 1.0)
+
+			DispatchQueue.main.asyncAfter(deadline: .now() + 1.0)
+			{
+				player.stop()
+			}
+		}
+		
+		self.audioPlayer = try? AVAudioPlayer(contentsOf: URL(fileURLWithPath: path))
+		self.audioPlayer.delegate = self
+		self.audioPlayer.prepareToPlay()
+		
+		self.audioPlayer.volume = 0.0
+		if (self.sound == "buzzer")
+		{
+			return
+		}
+		self.audioPlayer.play()
+		self.audioPlayer.setVolume(1.0, fadeDuration: 1.0)
+		print(path)
     }
 
 }
