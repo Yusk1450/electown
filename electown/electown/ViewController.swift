@@ -184,6 +184,7 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
         self.sound = result[0].stringValue
         if (self.sound.isEmpty)
         {
+            self.bgImageView.image = UIImage(named: "bg_black")
             self.sound = "buzzer"
         }
         
@@ -286,7 +287,6 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
 		}
 		self.audioPlayer.play()
 		self.audioPlayer.setVolume(1.0, fadeDuration: 1.0)
-		print(path)
     }
 
 }
