@@ -53,7 +53,7 @@ class ViewController: UIViewController, GeminiUtilDelegate, AVAudioPlayerDelegat
 				let accele = self.applyLPF(acceleData: data)
 //				print(accele)
 
-				if (accele > 10.0)
+				if (accele > 15.0)
 				{
 					self.willShot = true
 					self.shotTimer?.invalidate()
