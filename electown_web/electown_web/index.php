@@ -19,24 +19,24 @@
 
 	<!-- Meta -->
     <meta name="title" content="electown" />
-    <meta name="description" content="electownの公式サイトです" />
+    <meta name="description" content="様々なデバイスから取り出した基板をひとつの「街」に見立て、専用アプリのカメラを通して基板を観るサウンドインスタレーション" />
     <meta name="keywords" content="electown,基板の街,地図,音,サウンドインスタレーション">
     <meta name="robot" content="index,follow,noarchive">
     <meta name="author" content="nose">
     <meta name="language" content="ja">
 
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="" />
-    <meta property="og:title" content="" />
-    <meta property="og:description" content="electownの公式サイトです" />
-    <meta property="og:image" content="" />
+    <meta property="og:url" content="https://electown.4dpocket.co.jp/" />
+    <meta property="og:title" content="electown" />
+    <meta property="og:description" content="様々なデバイスから取り出した基板をひとつの「街」に見立て、専用アプリのカメラを通して基板を観るサウンドインスタレーション" />
+    <meta property="og:image" content="https://electown.4dpocket.co.jp/ogp.png" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="" />
-    <meta property="twitter:title" content="" />
-    <meta property="twitter:description" content="electownの公式サイトです" />
-    <meta property="twitter:image" content="" />
+    <meta property="twitter:url" content="https://electown.4dpocket.co.jp/" />
+    <meta property="twitter:title" content="electown" />
+    <meta property="twitter:description" content="様々なデバイスから取り出した基板をひとつの「街」に見立て、専用アプリのカメラを通して基板を観るサウンドインスタレーション" />
+    <meta property="twitter:image" content="https://electown.4dpocket.co.jp/ogp.png" />
 
 
 	<script>
